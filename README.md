@@ -41,26 +41,62 @@ https://www.kaggle.com/datasets/amanalisiddiqui/fraud-detection-dataset
 2. Exploratory Data Analysis (EDA)  
 3. Feature Engineering  
 4. Data Preprocessing  
-5. Model Training  
-6. Model Evaluation  
-7. Model Saving  
-8. Deployment using Streamlit  
+5. Pipeline Creation  
+6. Model Training  
+7. Model Evaluation  
+8. Model Saving  
+9. Deployment using Streamlit  
 
 ---
 
 ## 🤖 Model Used
 
-- Machine Learning Classification Model  
-- Pipeline saved using Joblib  
+### Machine Learning Pipeline
+- StandardScaler for numerical features  
+- OneHotEncoder for categorical features  
+- Logistic Regression Classifier  
+
+Pipeline Architecture:
+- ColumnTransformer
+- StandardScaler
+- OneHotEncoder
+- LogisticRegression
 
 ---
 
-## 📈 Features
+## 📈 Model Performance
 
-- Real-time fraud prediction  
-- User-friendly Streamlit interface  
-- Detects suspicious transactions instantly  
-- End-to-end ML pipeline  
+### Classification Report
+
+| Class | Precision | Recall | F1-Score | Support |
+|------|-----------|--------|----------|---------|
+| 0 (Legitimate) | 1.00 | 0.95 | 0.97 | 1,906,322 |
+| 1 (Fraud) | 0.02 | 0.94 | 0.04 | 2,464 |
+
+### Overall Metrics
+
+- Accuracy: **94.71%**
+- Macro Average F1-Score: **0.51**
+- Weighted Average F1-Score: **0.97**
+
+---
+
+## 🔍 Confusion Matrix
+
+| Actual / Predicted | Legitimate | Fraud |
+|-------------------|------------|-------|
+| Legitimate | 1,805,501 | 100,821 |
+| Fraud | 160 | 2,304 |
+
+---
+
+## 🧠 Key Insights
+
+- The dataset is highly imbalanced  
+- Logistic Regression achieved high overall accuracy  
+- Fraud transactions are detected with high recall (94%)  
+- Precision for fraud class is low due to class imbalance  
+- Preprocessing pipeline improves workflow automation  
 
 ---
 
@@ -113,21 +149,12 @@ streamlit run app.py
 
 ---
 
-## 🧠 Key Insights
-
-- Transaction amount strongly impacts fraud probability  
-- Balance inconsistencies can indicate fraud  
-- Transaction type is an important feature  
-- ML models help automate fraud detection efficiently  
-
----
-
 ## 📌 Future Improvements
 
-- Improve model accuracy  
-- Add deep learning models  
+- Apply SMOTE / balancing techniques  
+- Try advanced ensemble models  
 - Deploy on cloud  
-- Add real-time transaction monitoring dashboard  
+- Add real-time monitoring dashboard  
 
 ---
 
